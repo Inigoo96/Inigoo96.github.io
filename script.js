@@ -47,11 +47,11 @@ const notes = [
 const note = document.querySelector(".hero-note");
 const phrase = document.querySelector("#note-phrase");
 const nextNote = document.querySelector(".note-icon");
-const pauseNote = document.querySelector(".note-pause");
 let noteIndex = 0;
 let noteTimer;
 let noteVisible = true;
-let notesPaused = false;
+// Las frases se detienen mientras el puntero o el foco están sobre ellas.
+let noteHeld = false;
 function showNextNote() {
   noteIndex = (noteIndex + 1) % notes.length;
   phrase.replaceChildren(
@@ -68,37 +68,24 @@ function showNextNote() {
 function syncNotes() {
   clearInterval(noteTimer);
   const playing =
-    !motionPreference.matches &&
-    !notesPaused &&
-    noteVisible &&
-    !document.hidden;
+    !motionPreference.matches && !noteHeld && noteVisible && !document.hidden;
   note.classList.toggle("is-playing", playing);
-  pauseNote.hidden = motionPreference.matches;
-  pauseNote.setAttribute(
-    "aria-label",
-    notesPaused ? "Reanudar las frases" : "Pausar las frases",
-  );
-  pauseNote.querySelector("span").textContent = notesPaused
-    ? "Reanudar"
-    : "Pausar";
-  pauseNote
-    .querySelector("path")
-    .setAttribute(
-      "d",
-      notesPaused ? "M3 2l7 4-7 4z" : "M3 2h2v8H3zm4 0h2v8H7z",
-    );
   if (playing) noteTimer = setInterval(showNextNote, 5500);
 }
-if (note && phrase && nextNote && pauseNote) {
+if (note && phrase && nextNote) {
   nextNote.disabled = false;
   nextNote.addEventListener("click", () => {
     showNextNote();
     syncNotes();
   });
-  pauseNote.addEventListener("click", () => {
-    notesPaused = !notesPaused;
+  const hold = (value) => () => {
+    noteHeld = value;
     syncNotes();
-  });
+  };
+  note.addEventListener("pointerenter", hold(true));
+  note.addEventListener("pointerleave", hold(false));
+  note.addEventListener("focusin", hold(true));
+  note.addEventListener("focusout", hold(false));
   document.addEventListener("visibilitychange", syncNotes);
   motionPreference.addEventListener("change", syncNotes);
   if ("IntersectionObserver" in window) {

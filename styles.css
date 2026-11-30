@@ -1044,8 +1044,7 @@ details[open] > summary > span {
 .hero-note {
   gap: 22px;
 }
-.note-icon:focus-visible,
-.note-pause:focus-visible {
+.note-icon:focus-visible {
   outline: 2px solid #667cde;
   outline-offset: 6px;
   border-radius: 5px;
@@ -1058,25 +1057,6 @@ details[open] > summary > span {
 }
 #note-phrase.phrase-enter {
   animation: phrase-enter 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-}
-.note-pause {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  background: none;
-  border: 0;
-  color: var(--muted);
-  padding: 8px 0 0;
-  font:
-    12px "Segoe UI",
-    sans-serif;
-  cursor: pointer;
-}
-.note-pause[hidden] {
-  display: none;
-}
-.note-pause:hover {
-  color: var(--ink);
 }
 @keyframes phrase-enter {
   from {

@@ -1174,7 +1174,9 @@ details[open] > summary > span {
 
 
 /* ---------- Portfolio vivo ---------- */
+/* Barra de progreso de lectura oculta por ahora; para recuperarla, quitar display: none. */
 .progress {
+  display: none;
   position: fixed;
   inset: 0 0 auto;
   height: 3px;
@@ -1387,13 +1389,6 @@ nav a[aria-current="true"]:after {
   }
   .js .hero-copy {
     animation: none;
-  }
-  .about-heading h2,
-  .contact h2 {
-    transition: letter-spacing 0.5s;
-  }
-  .contact h2:hover {
-    letter-spacing: -0.05em;
   }
   .studio {
     transform: scale(var(--depth, 1));
@@ -2291,4 +2286,91 @@ details[open] > summary:hover > span {
 }
 .brand span {
   color: var(--ink);
+}
+
+/* Enlaces del pie: al pasar el ratón aparecen su logo y una flecha */
+.reveal-link {
+  position: relative;
+}
+.reveal-link .link-logo,
+.reveal-link .link-arrow {
+  position: absolute;
+  top: 50%;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.2s,
+    transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.reveal-link .link-logo {
+  left: calc(-1em - 10px);
+  width: 1.05em;
+  height: 1.05em;
+  transform: translate(-8px, -50%);
+}
+.reveal-link .link-arrow {
+  left: calc(100% + 6px);
+  font-size: 1.05em;
+  line-height: 1;
+  text-decoration: none;
+  transform: translate(-8px, -52%);
+}
+.reveal-link:hover .link-logo,
+.reveal-link:focus-visible .link-logo {
+  opacity: 1;
+  transform: translate(0, -50%);
+}
+.reveal-link:hover .link-arrow,
+.reveal-link:focus-visible .link-arrow {
+  opacity: 1;
+  transform: translate(0, -52%);
+}
+.contact-email .link-logo {
+  width: 0.75em;
+  height: 0.75em;
+  left: calc(-0.75em - 12px);
+}
+.contact-email .link-arrow {
+  font-size: 0.8em;
+}
+
+/* Más aire entre los enlaces del pie y un logo que crece al pasar el ratón */
+.contact-bottom > div {
+  flex-wrap: wrap;
+  gap: 14px 64px;
+}
+.reveal-link .link-logo {
+  transition:
+    opacity 0.2s,
+    transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.reveal-link:hover .link-logo,
+.reveal-link:focus-visible .link-logo {
+  transform: translate(0, -50%) scale(1.25);
+}
+@media (max-width: 600px) {
+  .contact-bottom > div {
+    gap: 12px 48px;
+  }
+}
+
+/* Los interrogantes de "¿Hablamos?" suben y bajan con suavidad, a contrapié */
+.contact h2 .mark {
+  display: inline-block;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .contact h2 .mark {
+    animation: mark-bob 2.8s ease-in-out infinite alternate;
+  }
+  .contact h2 .mark-close {
+    animation-delay: -1.4s;
+  }
+}
+@keyframes mark-bob {
+  from {
+    transform: translateY(0.045em);
+  }
+  to {
+    transform: translateY(-0.045em);
+  }
 }

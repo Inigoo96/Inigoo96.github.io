@@ -1896,40 +1896,10 @@ details[open] > summary:hover > span {
   height: 46px;
   border-radius: 12px;
   background: #e6ead9;
-  transition:
-    transform 0.2s,
-    background 0.2s;
 }
 .skill img {
   width: 24px;
   height: 24px;
-}
-.skill:hover {
-  transform: translateY(-3px);
-  background: var(--lime);
-}
-.skill::after {
-  content: attr(data-name);
-  position: absolute;
-  bottom: calc(100% + 8px);
-  left: 50%;
-  padding: 4px 8px;
-  border-radius: 6px;
-  background: var(--ink);
-  color: var(--paper);
-  font: 11px var(--mono);
-  white-space: nowrap;
-  opacity: 0;
-  pointer-events: none;
-  transform: translate(-50%, 4px);
-  transition:
-    opacity 0.2s,
-    transform 0.2s;
-  z-index: 2;
-}
-.skill:hover::after {
-  opacity: 1;
-  transform: translate(-50%, 0);
 }
 @media (max-width: 600px) {
   .skills {
@@ -2372,5 +2342,32 @@ details[open] > summary:hover > span {
   }
   to {
     transform: translateY(-0.045em);
+  }
+}
+
+/* En pantallas táctiles no hay hover: cada skill muestra su nombre junto al logo */
+@media (hover: none) {
+  .skill {
+    display: inline-flex;
+    align-items: center;
+    width: auto;
+    height: auto;
+    gap: 8px;
+    padding: 8px 13px 8px 10px;
+    border-radius: 30px;
+  }
+  .skill img {
+    width: 20px;
+    height: 20px;
+  }
+  .skill::after {
+    content: attr(data-name);
+    position: static;
+    padding: 0;
+    background: none;
+    color: var(--ink);
+    font: 12px var(--mono);
+    opacity: 1;
+    transform: none;
   }
 }

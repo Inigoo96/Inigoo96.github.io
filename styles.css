@@ -1912,7 +1912,8 @@ details[open] > summary:hover > span {
 }
 @media (prefers-reduced-motion: no-preference) {
   .js .skills.in .skill {
-    animation: skill-pop 0.5s cubic-bezier(0.3, 1.5, 0.5, 1) both;
+    /* backwards: al terminar suelta el transform para que el hover pueda elevarla */
+    animation: skill-pop 0.5s cubic-bezier(0.3, 1.5, 0.5, 1) backwards;
   }
   .js .skills.in .skill:nth-child(2) {
     animation-delay: 0.08s;
@@ -2369,5 +2370,41 @@ details[open] > summary:hover > span {
     font: 12px var(--mono);
     opacity: 1;
     transform: none;
+  }
+}
+
+/* Skills: elevación, color y nombre solo con ratón; en pantallas táctiles no hay hover */
+@media (hover: hover) {
+  .skill {
+    transition:
+      transform 0.2s,
+      background 0.2s;
+  }
+  .skill:hover {
+    transform: translateY(-3px);
+    background: var(--lime);
+  }
+  .skill::after {
+    content: attr(data-name);
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 50%;
+    z-index: 2;
+    padding: 4px 8px;
+    border-radius: 6px;
+    background: var(--ink);
+    color: var(--paper);
+    font: 11px var(--mono);
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, 4px);
+    transition:
+      opacity 0.2s,
+      transform 0.2s;
+  }
+  .skill:hover::after {
+    opacity: 1;
+    transform: translate(-50%, 0);
   }
 }

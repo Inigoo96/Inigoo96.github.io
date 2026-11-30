@@ -391,7 +391,9 @@ const floodRoad = floodCard?.querySelector(".road");
 const floodCar = floodCard?.querySelector(".car");
 if (floodCard && floodWater && floodRoad && floodCar) {
   const between = (min, max) => min + Math.random() * (max - min);
-  const START_X = -160;
+  const START_X = -140;
+  const CAR_WIDTH = 72;
+  const APPROACH = 90; // px antes de la carretera en los que el agua puede esperar al coche
   const SURFACE = 56; // distancia entre la base del agua y la ola intermedia
   let phase = "run";
   let level = 0;
@@ -431,14 +433,19 @@ if (floodCard && floodWater && floodRoad && floodCar) {
     const dt = Math.min((now - lastTime) / 1000, 0.1);
     lastTime = now;
     if (phase === "run") {
-      level += waterSpeed * dt;
       carX += carSpeed * dt;
       if (carX > roadWidth + 24) {
         carX = START_X;
         carSpeed = between(150, 260);
       }
-      if (level >= hitLevel) {
-        level = hitLevel;
+      // El agua solo alcanza al coche cuando está entero a la vista: si está dando
+      // la vuelta fuera de pantalla, se frena junto a la carretera y lo espera.
+      const onScreen = carX >= 0 && carX + CAR_WIDTH <= roadWidth;
+      const remaining = hitLevel - level;
+      let rise = waterSpeed;
+      if (!onScreen && remaining < APPROACH) rise *= Math.max(remaining, 0) / APPROACH;
+      level = Math.min(level + rise * dt, hitLevel);
+      if (level >= hitLevel && onScreen) {
         phase = "flooded";
         phaseTime = 0;
         floodCard.classList.add("is-flooded");
